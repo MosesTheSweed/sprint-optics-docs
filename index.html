@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SprintOptics · Sprint predictability for Jira Cloud · Wolff Labs</title>
+    <meta
+      name="description"
+      content="SprintOptics is a native Atlassian Forge app from Wolff Labs that reports sprint predictability, carryover, scope creep, and blocked work for Jira Cloud — with zero external egress."
+    />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="36" height="36" alt="" />
+          <span>
+            SprintOptics
+            <small>by Wolff Labs</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="security.html">Security</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <p class="eyebrow">Jira Cloud · Runs on Atlassian</p>
+            <h1>See whether the sprint you committed to is the sprint you delivered.</h1>
+            <p class="lede">
+              SprintOptics is a native Atlassian Forge app from Wolff Labs. It reports
+              Say/Do predictability, mid-sprint scope creep, serial carryover, and blocked
+              work for Scrum boards — entirely inside Jira Cloud.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="support.html">Read the setup and support guide</a>
+              <a class="btn btn-secondary" href="security.html">Review security and architecture</a>
+            </div>
+          </div>
+          <aside class="hero-card">
+            <img src="assets/mark.svg" width="72" height="72" alt="" />
+            <p><strong>Free</strong> for sites with up to 10 users</p>
+            <p>Paid via Atlassian Marketplace</p>
+            <div class="badge-row">
+              <span class="pill">Runs on Atlassian</span>
+              <span class="pill">Zero external egress</span>
+              <span class="pill">Read-only Jira scopes</span>
+            </div>
+            <p>No Wolff Labs servers. No analytics trackers. Data stays on your Jira Cloud site.</p>
+          </aside>
+        </div>
+      </section>
+
+      <div class="page-inner">
+        <h2 class="section-title" id="capabilities">Key capabilities</h2>
+        <p class="section-copy">
+          SprintOptics reconstructs sprint membership from Jira changelogs and scores each
+          board with deterministic metrics. Open a Scrum project and select
+          <strong>SprintOptics</strong> in the project navigation, or add the
+          <strong>SprintOptics — Say/Do &amp; Scope Creep</strong> dashboard gadget.
+        </p>
+
+        <div class="cards cards-3">
+          <article class="card">
+            <h3>Say/Do Predictability</h3>
+            <p>
+              Measures committed work completed against commitment at sprint start plus the
+              grace window. Default health bands: 80%+ green, 65–79% yellow, below 65% red.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Mid-Sprint Scope Creep</h3>
+            <p>
+              Flags work added after a configurable grace window (default 24 hours after
+              sprint start), including additions, removals, and re-estimates.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Serial Carryover Rollover Watch</h3>
+            <p>
+              Surfaces issues that roll across consecutive sprints. Default warning at 2
+              sprints and critical at 3, with a ranked rollover list.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Blocked / Impeded Work</h3>
+            <p>
+              Reconstructs blocked intervals from statuses, Flagged / Impediment, and
+              labels, then merges overlapping signals so hours are not double-counted.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Zero-Egress PR / Repo Link Hygiene</h3>
+            <p>
+              Optional check that reads Jira remote links and an optional custom field.
+              SprintOptics never calls GitHub, GitLab, Bitbucket, or any other external host.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Snapshots, Executive Summary, and CSV</h3>
+            <p>
+              Capture daily or weekly metric snapshots, copy an executive summary, and
+              export scorecards, blocked items, scope changes, and snapshot history as CSV.
+            </p>
+          </article>
+        </div>
+
+        <div class="security-banner">
+          <h2>Runs on Atlassian. Zero external egress.</h2>
+          <p>
+            SprintOptics is built 100% on Atlassian Forge. The app declares no external
+            APIs, uses no third-party servers, and includes no analytics or telemetry
+            trackers. Interactive reports run as the signed-in Jira user. The only data
+            SprintOptics stores is per-board configuration and optional scheduled metric
+            snapshots in Forge App Storage, isolated to your Jira site.
+          </p>
+          <a class="btn btn-secondary" href="security.html">Read the security and data-handling page</a>
+        </div>
+
+        <h2 class="section-title">Documentation</h2>
+        <div class="cards">
+          <a class="card" href="support.html">
+            <h2>Support &amp; setup</h2>
+            <p>Install SprintOptics, allow Jira access, pick a Scrum board, and troubleshoot Story Points, blocked-work settings, and snapshots.</p>
+          </a>
+          <a class="card" href="privacy.html">
+            <h2>Privacy Policy</h2>
+            <p>What SprintOptics reads, what it stores in Forge App Storage, retention on uninstall, and GDPR / CCPA rights.</p>
+          </a>
+          <a class="card" href="terms.html">
+            <h2>Terms of Service &amp; EULA</h2>
+            <p>Marketplace licensing, warranty disclaimer, limitation of liability, and New Hampshire governing law.</p>
+          </a>
+          <a class="card" href="security.html">
+            <h2>Security &amp; architecture</h2>
+            <p>Forge runtime isolation, exact read-only scopes, the zero-egress guarantee, and vulnerability reporting.</p>
+          </a>
+        </div>
+
+        <div class="trust">
+          <article>
+            <h2>100% native Forge</h2>
+            <p>The app runs inside Atlassian Cloud. Wolff Labs operates no remote backend for SprintOptics.</p>
+          </article>
+          <article>
+            <h2>Read-only Jira access</h2>
+            <p>SprintOptics never creates, edits, or deletes Jira issues, sprints, or boards.</p>
+          </article>
+          <article>
+            <h2>Site-isolated storage</h2>
+            <p>Settings and snapshots stay in Forge App Storage for your installation and are removed with the app lifecycle.</p>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>SprintOptics · Wolff Labs · Atlassian and Jira are trademarks of Atlassian Pty Ltd.</p>
+        <nav aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="security.html">Security</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support &amp; SLA · SprintOptics</title>
+    <meta
+      name="description"
+      content="Support, response targets, setup, and troubleshooting for SprintOptics by Wolff Labs."
+    />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="36" height="36" alt="" />
+          <span>
+            SprintOptics
+            <small>by Wolff Labs</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="support.html" aria-current="page">Support</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="security.html">Security</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="page-inner">
+      <div class="layout">
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#sla">Response targets</a></li>
+            <li><a href="#setup">Quick-start setup</a></li>
+            <li><a href="#defaults">Default settings</a></li>
+            <li><a href="#faq">Troubleshooting FAQ</a></li>
+            <li><a href="#docs">Related documents</a></li>
+          </ol>
+        </nav>
+
+        <article class="prose">
+          <h1>SprintOptics Support &amp; SLA</h1>
+          <div class="meta">
+            <span><strong>Vendor:</strong> Wolff Labs, Conway, New Hampshire, USA</span>
+            <span><strong>Product:</strong> SprintOptics for Jira Cloud</span>
+            <span><strong>Last updated:</strong> December 27, 2026</span>
+          </div>
+          <p>
+            Use this page to contact Wolff Labs, review business-day response targets, install SprintOptics, and
+            resolve common setup issues.
+          </p>
+
+          <h2 id="contact">1. Contact</h2>
+          <ul>
+            <li>
+              Support portal:
+              <a href="https://wolfflabs.atlassian.net/helpcenter/DEV">https://wolfflabs.atlassian.net/helpcenter/DEV</a>
+            </li>
+            <li>
+              Support email:
+              <a href="mailto:wolfflabssupport@gmail.com">wolfflabssupport@gmail.com</a>
+            </li>
+          </ul>
+          <p>
+            When you write in, include your Jira Cloud site URL, the Scrum board name, what you expected, and what
+            SprintOptics showed. Screenshots of the project page or gadget help. Do not send Jira admin passwords or
+            API tokens.
+          </p>
+
+          <h2 id="sla">2. Business-day response targets</h2>
+          <p>
+            Support is provided on business days, Monday through Friday, excluding U.S. federal holidays, in U.S.
+            Eastern Time. The targets below are operational goals. They are not a guaranteed contractual SLA unless a
+            separate written agreement says otherwise.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Request type</th>
+                  <th>First response target</th>
+                  <th>Follow-up target</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Security or vulnerability report</td>
+                  <td>1 business day</td>
+                  <td>Status update within 2 business days</td>
+                </tr>
+                <tr>
+                  <td>App unavailable, install failure, or license block</td>
+                  <td>1 business day</td>
+                  <td>Workaround or next step within 2 business days</td>
+                </tr>
+                <tr>
+                  <td>Standard product question or configuration help</td>
+                  <td>1 business day</td>
+                  <td>Resolution or workaround within 3 business days</td>
+                </tr>
+                <tr>
+                  <td>Feature request</td>
+                  <td>2 business days</td>
+                  <td>Acknowledgement; no committed delivery date</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="setup">3. Quick-start setup</h2>
+          <ol>
+            <li>In Jira Cloud, go to <strong>Apps → Explore more apps</strong> or open the Atlassian Marketplace and search for <strong>SprintOptics</strong>.</li>
+            <li>Install the app and approve the requested read-only Jira scopes plus Forge App Storage.</li>
+            <li>Open a Scrum project and select <strong>SprintOptics</strong> in the project navigation.</li>
+            <li>If Jira asks you to <strong>Allow access</strong>, approve the prompt so SprintOptics can read boards and sprints as you.</li>
+            <li>Select a Scrum board. SprintOptics lists sprint-capable boards for the current project and skips Kanban boards.</li>
+            <li>Review <strong>Settings &amp; Snapshots</strong>. Defaults work for most Story Point Scrum boards.</li>
+            <li>Optional: add the <strong>SprintOptics — Say/Do &amp; Scope Creep</strong> gadget from Dashboards → Add gadget, then choose a board in gadget edit mode.</li>
+          </ol>
+          <p>
+            SprintOptics is free for sites with up to 10 users and paid via Atlassian Marketplace above that
+            entitlement. After install, reports stay inside Jira. See
+            <a href="security.html">Security, Architecture &amp; Data Handling</a>.
+          </p>
+
+          <h2 id="defaults">4. Default settings</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Setting</th>
+                  <th>Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Lookback</td>
+                  <td>6 closed sprints</td>
+                </tr>
+                <tr>
+                  <td>Include active sprint</td>
+                  <td>On (badged In Progress)</td>
+                </tr>
+                <tr>
+                  <td>Estimation</td>
+                  <td>Auto (board field, then Story Points, then issue count)</td>
+                </tr>
+                <tr>
+                  <td>Grace window</td>
+                  <td>24 hours after sprint start</td>
+                </tr>
+                <tr>
+                  <td>Done definition</td>
+                  <td>Status category Done</td>
+                </tr>
+                <tr>
+                  <td>Carryover warning / critical</td>
+                  <td>2 / 3 consecutive sprints</td>
+                </tr>
+                <tr>
+                  <td>Say/Do bands</td>
+                  <td>≥80% green, 65–79% yellow, &lt;65% red</td>
+                </tr>
+                <tr>
+                  <td>Scope creep bands</td>
+                  <td>≤10% green, 11–20% yellow, &gt;20% red</td>
+                </tr>
+                <tr>
+                  <td>Snapshots</td>
+                  <td>Daily, retain 24</td>
+                </tr>
+                <tr>
+                  <td>PR / repo link check</td>
+                  <td>Off</td>
+                </tr>
+                <tr>
+                  <td>Blocked work tracking</td>
+                  <td>On</td>
+                </tr>
+                <tr>
+                  <td>Blocked statuses</td>
+                  <td>Blocked, On Hold, Waiting</td>
+                </tr>
+                <tr>
+                  <td>Blocked labels</td>
+                  <td>blocked, impediment</td>
+                </tr>
+                <tr>
+                  <td>Detect Flagged field</td>
+                  <td>On</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="faq">5. Troubleshooting FAQ</h2>
+          <div class="faq">
+            <details id="allow-access" open>
+              <summary>Jira asks me to allow access, or the report stays empty after install</summary>
+              <p>
+                SprintOptics reads Jira as the signed-in user. The first time a user opens the project page or gadget,
+                Forge may show an <strong>Allow access</strong> consent prompt. Approve it. If the prompt was dismissed,
+                reload the page and approve access again. Each user who opens SprintOptics may need to grant access
+                once. Site admins should also confirm the app is installed and that the user can browse the project
+                and board in Jira itself.
+              </p>
+            </details>
+
+            <details id="board-discovery">
+              <summary>No boards appear, or the board I need is missing</summary>
+              <p>SprintOptics discovers sprint-capable boards for the current project:</p>
+              <ul>
+                <li>Kanban boards are skipped because they have no sprints.</li>
+                <li>Scrum boards are listed directly.</li>
+                <li>Other board types are listed only if Jira reports that the board supports sprints.</li>
+              </ul>
+              <p>
+                Confirm the project has at least one Scrum board, that you can open that board in Jira, and that the
+                board filter returns the issues you expect. If you can see the board in Jira but not in SprintOptics,
+                reload after allowing access, then contact support with the project key and board name.
+              </p>
+            </details>
+
+            <details id="story-points">
+              <summary>Story Points look wrong, or the report is counting issues instead of points</summary>
+              <p>
+                Estimation defaults to <strong>Auto</strong>. SprintOptics resolves the unit in this order:
+              </p>
+              <ol>
+                <li>The board’s configured estimation field, when the board uses field estimation</li>
+                <li>A field named Story Points or Story Point Estimate, or the standard Story Points field when the field catalog cannot be read</li>
+                <li>Issue count, if the board is configured for issue-count estimation and no Story Points field is found</li>
+              </ol>
+              <p>
+                If Auto picks the wrong unit, open Settings and choose Story Points, issue count, or a custom field ID.
+                Issues with an empty estimate count as 0 in field mode. Confirm the Story Points field is on the
+                screens used by the sprint issues, and that users actually entered estimates.
+              </p>
+            </details>
+
+            <details id="blocked-work">
+              <summary>Blocked work is missing, over-counted, or always zero</summary>
+              <p>
+                Blocked-work tracking is on by default. SprintOptics reconstructs blocked time from Jira changelogs
+                and merges overlapping signals so the same interval is not counted twice. Check Settings:
+              </p>
+              <ul>
+                <li>Blocked statuses default to <code>Blocked</code>, <code>On Hold</code>, and <code>Waiting</code>. Add your workflow’s actual status names if they differ.</li>
+                <li>Blocked labels default to <code>blocked</code> and <code>impediment</code>.</li>
+                <li><strong>Detect Flagged field</strong> looks for Jira’s Flagged / Impediment field. Leave it on unless your site uses a different impediment field and you have mapped blocked work another way.</li>
+              </ul>
+              <p>
+                If tracking is disabled, the Blocked Work tab and related KPIs stay empty. Changelog history must
+                include status, flag, or label changes; issues that were blocked before changelog history is available
+                may be under-counted.
+              </p>
+            </details>
+
+            <details id="no-sprints">
+              <summary>The board is selected, but SprintOptics says no sprints were found</summary>
+              <p>
+                SprintOptics analyzes active and closed sprints. Future sprints are ignored. Confirm the board has at
+                least one started or completed sprint, and that the lookback window is not empty because every sprint
+                is still in the future. The active sprint is included by default and badged In Progress; averages that
+                use only the active sprint are labeled partial.
+              </p>
+            </details>
+
+            <details id="scope-creep">
+              <summary>Scope creep looks too high or too low</summary>
+              <p>
+                Work added during the grace window (default 24 hours after sprint start) counts as committed, not as
+                creep. After that window, additions increase scope creep. Removals and re-estimates appear on the
+                Scope Changes tab. Adjust the grace window in Settings if your planning ritual finishes later than
+                24 hours after sprint start.
+              </p>
+            </details>
+
+            <details id="pr-links">
+              <summary>PR / repo link hygiene shows nothing</summary>
+              <p>
+                The link check is off by default. Enable it in Settings, then confirm the issue statuses that should
+                be checked (defaults: Ready for Review, In Review, Done). SprintOptics looks for GitHub, GitLab,
+                Bitbucket, and generic pull-request URLs already stored on Jira remote links or an optional custom
+                field. It does not query those hosts. If links live only in comments, add them as remote links or
+                store them in the configured custom field.
+              </p>
+            </details>
+
+            <details id="snapshots">
+              <summary>Scheduled snapshots are not appearing</summary>
+              <p>
+                Save board settings with the snapshot schedule set to daily or weekly. SprintOptics records that board
+                in a snapshot index and a daily Forge trigger captures metrics when the schedule is due. Production
+                scheduled jobs run only when the Marketplace license is active. You can also capture a snapshot
+                manually from Settings &amp; Snapshots. History retains the newest 24 snapshots per board.
+              </p>
+            </details>
+
+            <details id="license">
+              <summary>SprintOptics says a license is required</summary>
+              <p>
+                Production installs honor Atlassian Marketplace licensing. If the site entitlement is inactive,
+                interactive reports are blocked until billing is restored in Atlassian administration. Development and
+                staging installs remain usable for testing. Free sites with up to 10 users still need the Marketplace
+                app installed and entitled.
+              </p>
+            </details>
+
+            <details id="permissions">
+              <summary>A user cannot see issues that a teammate can see</summary>
+              <p>
+                Interactive reports run as the signed-in user. Jira browse, board, and issue permissions still apply.
+                SprintOptics does not elevate access. Ask a Jira admin to confirm the user can open the board and
+                issues directly in Jira.
+              </p>
+            </details>
+          </div>
+
+          <h2 id="docs">6. Related documents</h2>
+          <ul>
+            <li><a href="index.html">Product overview</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service &amp; EULA</a></li>
+            <li><a href="security.html">Security, Architecture &amp; Data Handling</a></li>
+          </ul>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>SprintOptics · Wolff Labs · Atlassian and Jira are trademarks of Atlassian Pty Ltd.</p>
+        <nav aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="security.html">Security</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

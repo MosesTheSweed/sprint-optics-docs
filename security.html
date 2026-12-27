@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Security, Architecture &amp; Data Handling · SprintOptics</title>
+    <meta
+      name="description"
+      content="Security, architecture, and data handling for SprintOptics, a native Atlassian Forge Jira Cloud app by Wolff Labs."
+    />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="36" height="36" alt="" />
+          <span>
+            SprintOptics
+            <small>by Wolff Labs</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="security.html" aria-current="page">Security</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="page-inner">
+      <div class="layout">
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#isolation">Runtime isolation</a></li>
+            <li><a href="#scopes">Read-only scopes</a></li>
+            <li><a href="#egress">Zero-egress guarantee</a></li>
+            <li><a href="#data">Data handled</a></li>
+            <li><a href="#residency">Data residency</a></li>
+            <li><a href="#retention">Retention</a></li>
+            <li><a href="#platform">Platform security</a></li>
+            <li><a href="#contact">Vulnerability reporting</a></li>
+          </ol>
+        </nav>
+
+        <article class="prose">
+          <h1>SprintOptics Security, Architecture &amp; Data Handling</h1>
+          <div class="meta">
+            <span><strong>Vendor:</strong> Wolff Labs, Conway, New Hampshire, USA</span>
+            <span><strong>Product:</strong> SprintOptics — Sprint Predictability, Carryover, Scope Creep &amp; Blocked Work Report for Jira Cloud</span>
+            <span><strong>Last updated:</strong> December 27, 2026</span>
+          </div>
+          <p>
+            This document helps Jira administrators and security reviewers evaluate SprintOptics. It describes where
+            the app runs, which scopes it requests, what it stores, and how to report a vulnerability.
+          </p>
+
+          <h2 id="architecture">1. Architecture at a glance</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>SprintOptics</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Platform</td>
+                  <td>Atlassian Forge (Jira project page, dashboard gadget, and scheduled trigger)</td>
+                </tr>
+                <tr>
+                  <td>Hosting</td>
+                  <td>Entirely within Atlassian Cloud / Forge</td>
+                </tr>
+                <tr>
+                  <td>Runs on Atlassian</td>
+                  <td><strong>Yes</strong> — 100% Forge, no remote backend</td>
+                </tr>
+                <tr>
+                  <td>External egress URLs</td>
+                  <td><strong>None declared</strong> in the app manifest</td>
+                </tr>
+                <tr>
+                  <td>External APIs, servers, or databases operated by Wolff Labs</td>
+                  <td><strong>None</strong></td>
+                </tr>
+                <tr>
+                  <td>Third-party services, analytics, or trackers</td>
+                  <td><strong>None</strong></td>
+                </tr>
+                <tr>
+                  <td>Jira access</td>
+                  <td><strong>Read-only scopes</strong> plus Forge App Storage</td>
+                </tr>
+                <tr>
+                  <td>Data storage</td>
+                  <td>Per-board settings and optional metric snapshots in Forge App Storage (<code>storage:app</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Because SprintOptics has no backend outside Atlassian, there is no Wolff Labs infrastructure that could
+            receive, store, or leak customer Jira data.
+          </p>
+
+          <h2 id="isolation">2. Forge runtime isolation</h2>
+          <ul>
+            <li>SprintOptics functions execute in Atlassian’s Forge runtime, isolated per installation and tenant.</li>
+            <li>The Custom UI is served as a Forge resource. It talks to the app resolver; it does not call Wolff Labs or other third-party hosts.</li>
+            <li>Interactive Jira REST calls use <code>api.asUser().requestJira()</code>, so Jira permission checks still apply.</li>
+            <li>
+              <code>api.asApp()</code> is used only by the scheduled snapshot job, and only when the production license
+              is active. Development and staging environments remain usable for testing.
+            </li>
+            <li>Forge App Storage is isolated to the customer’s installation. One Jira site cannot read another site’s SprintOptics settings or snapshots.</li>
+          </ul>
+
+          <h2 id="scopes">3. Exact read-only scopes</h2>
+          <p>
+            SprintOptics requests the minimum Jira and Forge scopes needed for reporting. None of these scopes grant
+            permission to create, edit, or delete Jira issues, sprints, or boards.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Scope</th>
+                  <th>Why SprintOptics needs it</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>storage:app</code></td>
+                  <td>Store per-board settings, the snapshot index, and metric snapshots in Forge App Storage</td>
+                </tr>
+                <tr>
+                  <td><code>read:jira-work</code></td>
+                  <td>Read issues, changelogs, fields, and remote links required for sprint analytics</td>
+                </tr>
+                <tr>
+                  <td><code>read:jira-user</code></td>
+                  <td>Display assignee and changelog-author names already visible to the signed-in user</td>
+                </tr>
+                <tr>
+                  <td><code>read:project:jira</code></td>
+                  <td>Resolve the current Jira project for the SprintOptics project page</td>
+                </tr>
+                <tr>
+                  <td><code>read:board-scope:jira-software</code></td>
+                  <td>List Scrum boards and read board metadata the user can access</td>
+                </tr>
+                <tr>
+                  <td><code>read:board-scope.admin:jira-software</code></td>
+                  <td>Read board configuration, including estimation settings used for Story Points auto-detection</td>
+                </tr>
+                <tr>
+                  <td><code>read:sprint:jira-software</code></td>
+                  <td>List active and closed sprints and the issues currently associated with each sprint</td>
+                </tr>
+                <tr>
+                  <td><code>read:issue-details:jira</code></td>
+                  <td>Read issue fields and changelog history used to reconstruct sprint membership and blocked intervals</td>
+                </tr>
+                <tr>
+                  <td><code>read:jql:jira</code></td>
+                  <td>Search issues updated during a sprint window so historical membership can be reconstructed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-info">
+            Jira’s enhanced search API uses HTTP POST for some read queries. SprintOptics uses that search only to
+            retrieve issues. It does not create, edit, transition, or delete Jira records.
+          </div>
+
+          <h2 id="egress">4. Zero-egress guarantee</h2>
+          <ul>
+            <li>The Forge manifest declares no external fetch, remotes, or third-party endpoints.</li>
+            <li>SprintOptics makes no calls to Wolff Labs servers, CDNs, AI/ML providers, or analytics vendors.</li>
+            <li>
+              Optional PR / repo link hygiene inspects URLs already stored on Jira remote links or a configured custom
+              field. The app does not contact GitHub, GitLab, Bitbucket, or any other repository host.
+            </li>
+            <li>CSV files and the executive summary are produced for the signed-in user inside the Jira session.</li>
+          </ul>
+
+          <h2 id="data">5. Data handled</h2>
+          <p>SprintOptics reads Jira project, board, sprint, issue, changelog, field, and remote-link data needed to compute:</p>
+          <ul>
+            <li>Say/Do predictability</li>
+            <li>Mid-sprint scope creep after the grace window</li>
+            <li>Serial carryover / Rollover Watch</li>
+            <li>Blocked / impeded work intervals</li>
+            <li>Optional PR / repo link hygiene findings</li>
+          </ul>
+          <p>It stores:</p>
+          <ul>
+            <li>Per-board configuration settings</li>
+            <li>A snapshot index for boards with scheduled snapshots enabled</li>
+            <li>Up to 24 compact metric snapshots per board</li>
+          </ul>
+          <p>
+            SprintOptics does not store issue descriptions, comments, attachments, credentials, or payment details.
+            Personal data that appears in reports, such as assignee display names, stays inside the customer’s
+            Atlassian Cloud site. See the <a href="privacy.html">Privacy Policy</a>.
+          </p>
+
+          <h2 id="residency">6. Data residency</h2>
+          <p>
+            SprintOptics stores its app data exclusively in <strong>Atlassian Forge App Storage</strong>, which
+            Atlassian has enabled for data residency:
+          </p>
+          <ul>
+            <li>If an admin installs SprintOptics on a Jira Cloud site pinned to a supported location, SprintOptics’s stored data is located there too.</li>
+            <li>If an admin migrates a pinned Jira site to another location, SprintOptics’s stored data migrates with it.</li>
+            <li>Because SprintOptics declares no external egress and uses no remote backend, in-scope end-user data stays within Atlassian Cloud and Forge App Storage.</li>
+          </ul>
+          <p>Jira issues, sprints, and boards remain in Jira Cloud and follow Jira data residency.</p>
+          <p>
+            Reference:
+            <a href="https://developer.atlassian.com/platform/forge/data-residency/">Forge data residency</a>
+          </p>
+
+          <h2 id="retention">7. Retention and deletion</h2>
+          <ul>
+            <li>Settings and snapshots are kept in the site’s Forge App Storage while SprintOptics is installed.</li>
+            <li>Snapshot history is pruned to the newest 24 records per board.</li>
+            <li>On uninstall, Atlassian soft-deletes the app’s Forge App Storage and deletes it after Atlassian’s retention period (currently documented as 28 days after uninstallation). Wolff Labs has no access to this data.</li>
+            <li>Uninstalling SprintOptics does not delete Jira issues, sprints, or boards.</li>
+          </ul>
+          <p>
+            Reference:
+            <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">Data lifecycle for Forge-hosted storage</a>
+          </p>
+
+          <h2 id="platform">8. Platform security</h2>
+          <p>
+            SprintOptics inherits the security controls of Atlassian Cloud and Forge, including Atlassian’s
+            infrastructure security, encryption, and tenant isolation. See the
+            <a href="https://www.atlassian.com/trust">Atlassian Trust Center</a>
+            for Atlassian’s certifications and compliance reports.
+          </p>
+
+          <h2 id="contact">9. Vulnerability reporting</h2>
+          <p>
+            To report a security concern or ask a security question, email
+            <a href="mailto:wolfflabssupport@gmail.com">wolfflabssupport@gmail.com</a>
+            or use the Wolff Labs support portal:
+            <a href="https://wolfflabs.atlassian.net/helpcenter/DEV">https://wolfflabs.atlassian.net/helpcenter/DEV</a>.
+          </p>
+          <p>
+            Please include the SprintOptics version if known, the affected Jira Cloud site URL, a description of the
+            issue, and steps to reproduce. Do not send exploit payloads that would disrupt a production Jira site.
+            Wolff Labs aims to acknowledge vulnerability reports within one business day.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>SprintOptics · Wolff Labs · Atlassian and Jira are trademarks of Atlassian Pty Ltd.</p>
+        <nav aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="security.html">Security</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
