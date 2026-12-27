@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy · SprintOptics</title>
+    <meta
+      name="description"
+      content="Privacy Policy for SprintOptics, a Jira Cloud app built on Atlassian Forge by Wolff Labs."
+    />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="36" height="36" alt="" />
+          <span>
+            SprintOptics
+            <small>by Wolff Labs</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html" aria-current="page">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="security.html">Security</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="page-inner">
+      <div class="layout">
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#summary">Summary</a></li>
+            <li><a href="#responsible">Who is responsible</a></li>
+            <li><a href="#accesses">Data accessed</a></li>
+            <li><a href="#stores">Data stored</a></li>
+            <li><a href="#personal">Personal data</a></li>
+            <li><a href="#sharing">Sharing and transfers</a></li>
+            <li><a href="#residency">Location and residency</a></li>
+            <li><a href="#retention">Retention and deletion</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#rights">Privacy rights</a></li>
+            <li><a href="#children">Children’s privacy</a></li>
+            <li><a href="#changes">Changes</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ol>
+        </nav>
+
+        <article class="prose">
+          <h1>SprintOptics Privacy Policy</h1>
+          <div class="meta">
+            <span><strong>Vendor:</strong> Wolff Labs, Conway, New Hampshire, USA</span>
+            <span><strong>Product:</strong> SprintOptics — Sprint Predictability, Carryover, Scope Creep &amp; Blocked Work Report for Jira Cloud</span>
+            <span><strong>Effective date:</strong> December 27, 2026</span>
+            <span><strong>Last updated:</strong> December 27, 2026</span>
+          </div>
+          <p>
+            This Privacy Policy explains how SprintOptics, a Jira Cloud app built on Atlassian Forge by Wolff Labs,
+            handles data. It is written to be read alongside the
+            <a href="https://www.atlassian.com/legal/privacy-policy">Atlassian Privacy Policy</a>
+            and the
+            <a href="https://www.atlassian.com/licensing/marketplace/termsofuse">Atlassian Marketplace Terms of Use</a>.
+          </p>
+
+          <h2 id="summary">1. Summary</h2>
+          <ul>
+            <li>SprintOptics is a <strong>100% native Atlassian Forge app</strong> that runs entirely inside Atlassian Cloud (<strong>Runs on Atlassian</strong>).</li>
+            <li>It declares <strong>no external egress URLs</strong> and uses <strong>no external APIs, third-party servers, analytics, or telemetry trackers</strong>.</li>
+            <li>SprintOptics requests <strong>read-only Jira scopes</strong>. It never creates, edits, or deletes Jira issues, sprints, or boards.</li>
+            <li>The only data SprintOptics stores is <strong>per-board configuration settings</strong> and <strong>optional scheduled metric snapshots</strong> in Atlassian Forge App Storage (<code>storage:app</code>), isolated to the customer’s Jira site.</li>
+            <li>SprintOptics <strong>does not collect, transmit, or store personal data outside the customer’s Atlassian Cloud site</strong>.</li>
+            <li>Wolff Labs <strong>does not receive, collect, store, or have access to</strong> customer Jira content or SprintOptics app data.</li>
+          </ul>
+
+          <h2 id="responsible">2. Who is responsible for your data</h2>
+          <p>
+            Your organization (the Atlassian customer that installs SprintOptics) controls the Jira content and the
+            SprintOptics settings stored on its site. Atlassian hosts and processes that data as part of Atlassian Cloud
+            and the Forge platform. Wolff Labs does not act as a recipient or processor of that data because it is never
+            transmitted to Wolff Labs.
+          </p>
+
+          <h2 id="accesses">3. Data SprintOptics accesses</h2>
+          <p>
+            Interactive reports, the project page, and the dashboard gadget read Jira data
+            <strong>on behalf of the signed-in user</strong> (<code>asUser()</code>), so Jira’s own permission checks
+            apply. A user only sees boards, sprints, and issues they can already view in Jira.
+          </p>
+          <p>
+            The optional daily scheduled snapshot job runs as the app so it can operate without a user being signed in.
+            That job still uses read-only Jira APIs and writes only compact metric snapshots to Forge App Storage.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Project keys, Scrum board names, IDs, and board configuration</td>
+                  <td>Discover sprint-capable boards, load estimation settings, and scope reports</td>
+                </tr>
+                <tr>
+                  <td>Sprint names, IDs, state, and start / end / complete dates</td>
+                  <td>Select the lookback window and distinguish closed sprints from the active sprint</td>
+                </tr>
+                <tr>
+                  <td>Issue keys, summaries, types, statuses, labels, sprint fields, created / updated timestamps, and estimation values</td>
+                  <td>Calculate Say/Do, scope creep, planned vs unplanned work, carryover, and blocked-work metrics</td>
+                </tr>
+                <tr>
+                  <td>Issue changelogs, including Sprint, status, Flagged / Impediment, labels, and estimation history</td>
+                  <td>Reconstruct sprint membership, mid-sprint additions and removals, re-estimates, and blocked intervals</td>
+                </tr>
+                <tr>
+                  <td>Assignee and changelog author display names</td>
+                  <td>Show blocked-item and scope-change rows, and include those names in CSV export generated in the user’s browser</td>
+                </tr>
+                <tr>
+                  <td>Jira remote links and an optional custom field, when PR / repo link hygiene is enabled</td>
+                  <td>Detect whether issues in configured statuses have a pull-request or repository URL already stored in Jira</td>
+                </tr>
+                <tr>
+                  <td>Jira field catalog</td>
+                  <td>Auto-detect Story Points and the Flagged / Impediment field</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            JQL search uses Jira’s search API to find issues updated during a sprint window. That search is a read
+            operation and does not create or modify Jira records.
+          </p>
+
+          <h2 id="stores">4. Data SprintOptics stores</h2>
+          <p>
+            SprintOptics stores only what it needs to operate, in <strong>Atlassian Forge App Storage</strong>
+            (the Forge Key-Value Store) for your installation:
+          </p>
+          <ul>
+            <li>Per-board configuration: selected board, lookback, estimation mode, grace window, done definition, carryover thresholds, health bands, unplanned types and labels, snapshot schedule, blocked-work settings, and optional PR / repo link-check settings</li>
+            <li>A snapshot index used by the scheduled job to know which boards have snapshots enabled</li>
+            <li>Optional metric snapshots: capture time, source (manual or scheduled), board and project identifiers, and aggregated sprint metrics such as Say/Do, scope creep, serial carryovers, planned / unplanned percentages, and blocked-work totals</li>
+          </ul>
+          <p>
+            Snapshots retain at most <strong>24</strong> records per board. SprintOptics does <strong>not</strong> store
+            copies of issue descriptions, comments, attachments, or a standing warehouse of Jira issues. Report tables
+            and CSV files are generated on demand for the signed-in user.
+          </p>
+
+          <h2 id="personal">5. Personal data</h2>
+          <p>
+            SprintOptics may display personal data that already exists in Jira and is visible to the signed-in user,
+            such as assignee display names and the display names of users who changed sprint membership or estimates.
+            That information is processed inside Atlassian Cloud to render the report. SprintOptics does not collect,
+            transmit, or store personal data outside the customer’s Atlassian Cloud site, and Wolff Labs never receives it.
+          </p>
+          <p>
+            If a user exports a CSV or copies an executive summary, that file or text may include issue keys, summaries,
+            assignees, or authors. Handling of exported files is controlled by the customer organization.
+          </p>
+
+          <h2 id="sharing">6. Data sharing and transfers</h2>
+          <ul>
+            <li><strong>No external egress.</strong> SprintOptics’s Forge manifest declares no external URLs, so the app does not send data to Wolff Labs or any third party.</li>
+            <li><strong>No sale or sharing.</strong> Wolff Labs does not sell, rent, or share personal data, and never receives it.</li>
+            <li><strong>No analytics or telemetry.</strong> SprintOptics includes no third-party analytics, advertising, or tracking SDKs.</li>
+            <li>
+              <strong>PR / repo link hygiene.</strong> When enabled, this check reads URLs already stored on Jira issues.
+              SprintOptics does not call GitHub, GitLab, Bitbucket, or any other repository host.
+            </li>
+            <li>
+              <strong>CSV export and executive summary.</strong> Exports are generated for the user who requests them.
+              What happens to an exported file afterwards is controlled by the customer organization.
+            </li>
+          </ul>
+
+          <h2 id="residency">7. Data location and residency</h2>
+          <p>
+            SprintOptics stores its app data only in Atlassian Forge App Storage, which supports Atlassian data residency.
+            If the customer’s Jira Cloud site is pinned to a supported location, Forge App Storage for SprintOptics is
+            located there too, and it moves with the site if an admin migrates it. Jira issue data remains in Jira Cloud
+            and follows Jira data residency. See <a href="security.html">Security, Architecture &amp; Data Handling</a>.
+          </p>
+
+          <h2 id="retention">8. Data retention and deletion</h2>
+          <ul>
+            <li>SprintOptics settings and snapshots remain in the site’s Forge App Storage while the app is installed.</li>
+            <li>Snapshot history is capped at 24 records per board; older snapshots are pruned automatically.</li>
+            <li>
+              When SprintOptics is uninstalled, Atlassian manages Forge App Storage under its hosted-storage lifecycle:
+              the data is soft-deleted and then deleted after Atlassian’s retention period. Atlassian’s current
+              documentation describes a storage retention period of 28 days after uninstallation. Wolff Labs cannot
+              access or restore this data.
+            </li>
+            <li>Jira issues, sprints, and boards are unchanged by SprintOptics and remain under the customer’s Jira retention settings.</li>
+          </ul>
+
+          <h2 id="security">9. Security</h2>
+          <p>
+            SprintOptics relies on Atlassian Cloud and Forge security controls, including Atlassian’s encryption, access
+            controls, tenant isolation, and platform certifications. Access to Jira content is governed by Jira
+            permissions. See <a href="security.html">Security, Architecture &amp; Data Handling</a> for details.
+          </p>
+
+          <h2 id="rights">10. Your privacy rights</h2>
+          <p>
+            Depending on where you live, laws such as the EU/UK General Data Protection Regulation (GDPR) and the
+            California Consumer Privacy Act as amended by the CPRA (CCPA) may give you rights to access, correct,
+            delete, restrict, or export personal data, and to opt out of certain processing.
+          </p>
+          <p>
+            Because Wolff Labs does not hold SprintOptics or Jira data, requests about data in a Jira Cloud site should
+            be directed to that organization’s Jira administrators, who can manage Jira content and uninstall the app.
+            Uninstalling SprintOptics starts Atlassian’s Forge App Storage deletion lifecycle for settings and snapshots.
+            If you contact Wolff Labs with a privacy request, we will help route it appropriately and respond as
+            required by applicable law.
+          </p>
+          <p>
+            Wolff Labs does not sell or share personal information as those terms are used under the CCPA, because
+            Wolff Labs never receives SprintOptics customer data.
+          </p>
+
+          <h2 id="children">11. Children’s privacy</h2>
+          <p>SprintOptics is a business productivity app and is not directed to children.</p>
+
+          <h2 id="changes">12. Changes to this policy</h2>
+          <p>
+            We may update this policy when SprintOptics’s features or data handling change. The “Last updated” date
+            above will reflect the latest revision. Material changes will be noted in the app’s Marketplace release notes.
+          </p>
+
+          <h2 id="contact">13. Contact</h2>
+          <p>
+            Wolff Labs<br />
+            Conway, New Hampshire, USA<br />
+            Support portal:
+            <a href="https://wolfflabs.atlassian.net/helpcenter/DEV">https://wolfflabs.atlassian.net/helpcenter/DEV</a><br />
+            Email: <a href="mailto:wolfflabssupport@gmail.com">wolfflabssupport@gmail.com</a>
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>SprintOptics · Wolff Labs · Atlassian and Jira are trademarks of Atlassian Pty Ltd.</p>
+        <nav aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="security.html">Security</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
